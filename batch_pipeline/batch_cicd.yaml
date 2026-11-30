@@ -1,4 +1,4 @@
-# CI/CD for the batch pipeline 
+# CI/CD for the batch pipeline. 
 # Copies the pipeline script to the VM, into the Spark driver container, and runs it.
 #
 # Substitution variables to set in the Cloud Build trigger:
