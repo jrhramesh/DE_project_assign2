@@ -1,10 +1,9 @@
 """
-Data prep for the stream pipeline (run once on your laptop, BEFORE producer.py).
+Data prep for the stream pipeline.
 
-Turns the historical flights_sample.csv into flights_today.json: one day of flights,
-already in the JSON format the Spark job expects, sorted in the order they "happen".
-producer.py then only has to read this file and send it, like the lab producer does
-with game_data_split1.json.
+Turns the historical flights_sample.csv into flights_today.json --> one day of flights,
+already in the JSON format the Spark job expects, sorted in the order they happen according to the departure times + delay time.
+producer.py then only has to read this file and send it, like the lab producer does.
 """
 import json
 from datetime import date
@@ -65,11 +64,11 @@ def prepare(df):
         dd = r[COL["dep_delay"]]
         records.append({
             "emit_min": float(r["emit_min"]),           # used by the producer only (removed before sending)
-            "airline_code": str(r[COL["airline"]]),     # only the CODE: Spark looks up the name (real join)
+            "airline_code": str(r[COL["airline"]]),     
             "flight_no": str(r[COL["flight_no"]]),
             "origin": str(r[COL["origin"]]),
             "dest": str(r[COL["dest"]]),
-            # event time = SCHEDULED departure, as text Spark can parse with to_timestamp
+            # event time = SCHEDULED departure, as text Spark can parse with to_timestamps
             "event_time": f"{out_date} {sched_min // 60:02d}:{sched_min % 60:02d}:00",
             "dep_delay": None if pd.isna(dd) else float(dd),
             "cancelled": int(0 if pd.isna(r[COL["cancelled"]]) else r[COL["cancelled"]]),

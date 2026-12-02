@@ -14,7 +14,7 @@ if __name__ == '__main__':
     admin_client = KafkaAdminClient(bootstrap_servers="104.197.169.130:9092", client_id='flights_admin')
     topic_list = [NewTopic(name="flights", num_partitions=1, replication_factor=1)]
 
-    #delete_topics(admin_client) # delete the topic first so the day can run from scratch
+    #delete_topics(admin_client) # used to delete the topic first if it is not the first run of the producer so the day can run from scratch.
     create_topics(admin_client, topic_list)
 
    
